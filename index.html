@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXO — Más que redes, conexiones</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;500;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top, #0b0b0b, #050505);
+      color: #e5e5e5;
+    }
+
+    .btn {
+      display: block;
+      padding: 1rem;
+      border-radius: 1.2rem;
+      background: #0a0a0a;
+      border: 1px solid #1f1f1f;
+      font-weight: 600;
+      letter-spacing: .02em;
+      text-decoration: none;
+      color: #e5e5e5;
+      transition: all .3s ease;
+    }
+
+    .btn:hover {
+      border-color: #ef4444;
+      background: #111;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(239,68,68,.15);
+    }
+  </style>
+</head>
+
+<body class="flex items-center justify-center min-h-screen px-6">
+
+<main class="max-w-md w-full text-center space-y-12">
+
+  <header>
+    <h1 class="text-6xl font-extrabold tracking-tight">
+      NE<span class="text-red-500">X</span>O
+    </h1>
+    <p class="text-neutral-400 mt-3 text-sm">
+      más que redes, conexiones
+    </p>
+  </header>
+
+  <section class="space-y-6">
+    <p class="text-lg text-neutral-300">
+      ¿Qué te trae hoy a <span class="text-white font-semibold">NEXO</span>?
+    </p>
+
+    <div class="grid gap-4">
+      <a href="purpose.html" class="btn purpose">Aprender</a>
+      <a href="purpose.html" class="btn purpose">Ayudar</a>
+      <a href="purpose.html" class="btn purpose">Crear</a>
+      <a href="purpose.html" class="btn purpose">Conectar</a>
+      <a href="purpose.html" class="btn purpose">Buscar propósito</a>
+    </div>
+  </section>
+
+  <footer>
+    <p class="text-xs text-neutral-600 uppercase tracking-widest">
+      Sin likes · Sin ruido · Personas reales
+    </p>
+  </footer>
+
+</main>
+
+<!-- JS LIMPIO: SOLO GUARDA EL PROPÓSITO -->
+<script>
+  document.querySelectorAll(".purpose").forEach(btn => {
+    btn.addEventListener("click", () => {
+      localStorage.setItem("nexo_purpose", btn.innerText.trim());
+    });
+  });<script>
+  const purpose = localStorage.getItem("nexo_purpose") || "";
+
+  const messages = {
+    "Aprender": "Explorar ideas y crecer.",
+    "Ayudar": "Escuchar, apoyar y sanar.",
+    "Crear": "Construir algo real.",
+    "Conectar": "Encontrar personas afines.",
+    "Buscar propósito": "Entender tu camino."
+  };
+
+  document.getElementById("purpose").innerText = purpose;
+  document.getElementById("description").innerText = messages[purpose] || "";
+
+  const feed = document.getElementById("feed-container");
+
+  // ✅ SOLO AYUDAR MUESTRA NOTAS
+  if (purpose === "Ayudar") {
+    feed.classList.remove("hidden");
+  }
+
+  const modal = document.getElementById("postModal");
+
+  function toggleModal() {
+    if (purpose !== "Ayudar") return;
+    modal.classList.toggle("hidden");
+  }
+
+  function publishPost() {
+    if (purpose !== "Ayudar") return;
+
+    const text = document.getElementById("postContent").value.trim();
+    if (!text) return;
+
+    const post = document.createElement("article");
+    post.className = "post-card";
+    post.innerHTML = `<p class="text-neutral-300">${text}</p>`;
+
+    feed.prepend(post);
+    document.getElementById("postContent").value = "";
+    toggleModal();
+  }
+</script>
+</script>
+
+</body>
+</html>
